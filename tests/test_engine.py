@@ -146,7 +146,7 @@ def test_random_cubic_graph_is_simple_and_cubic(n):
     assert nx.is_connected(G) or True  # connectivity not guaranteed by construction
 
 
-@pytest.mark.parametrize("n", [8, 20, 44])
+@pytest.mark.parametrize("n", [6, 10, 8, 20, 44])
 def test_random_bipartite_cubic_graph(n):
     rng = np.random.default_rng(n + 1)
     g = random_bipartite_cubic_graph(n, rng)
@@ -154,6 +154,12 @@ def test_random_bipartite_cubic_graph(n):
     G = g.to_networkx()
     assert nx.is_bipartite(G)
     assert all(d == 3 for _, d in G.degree())
+
+
+def test_random_bipartite_cubic_graph_rejects_impossible_orders():
+    for n in (3, 5):
+        with pytest.raises(InvalidCubicGraph):
+            random_bipartite_cubic_graph(n, np.random.default_rng(n))
 
 
 @pytest.mark.parametrize("n", [10, 24, 60])

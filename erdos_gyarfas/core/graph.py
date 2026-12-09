@@ -259,14 +259,15 @@ def random_cubic_graph(n: int, rng: np.random.Generator | None = None,
 
 def random_bipartite_cubic_graph(n: int, rng: np.random.Generator | None = None,
                                  max_tries: int = 100000) -> CubicGraph:
-    """Random 3-regular bipartite graph on ``n`` vertices (``n`` divisible by 4).
+    """Random 3-regular bipartite graph on an even ``n >= 4`` vertices.
 
-    Built by taking the union of three random perfect matchings between the
-    two colour classes, which is 3-regular bipartite by construction; we retry
-    until the union is simple.
+    A 3-regular bipartite graph has two equally sized colour classes, so ``n``
+    must be even, but it need not be divisible by four. Built by taking the
+    union of three random perfect matchings between the two colour classes,
+    which is 3-regular bipartite by construction; we retry until the union is
+    simple.
     """
-    if n % 4 != 0:
-        raise InvalidCubicGraph("a 3-regular bipartite graph needs n divisible by 4")
+    _check_degrees_even(n)
     rng = rng or np.random.default_rng()
     half = n // 2
     left = np.arange(half, dtype=np.int32)
